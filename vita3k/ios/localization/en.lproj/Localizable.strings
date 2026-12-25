@@ -1,0 +1,140 @@
+/* Hinoki: English is the source language (the keys themselves). */
+
+/* Quick menu sections and choices */
+"Speed & performance" = "Speed & performance";
+"Tools" = "Tools";
+"Controls & screens" = "Controls & screens";
+"Normal (100%)" = "Normal (100%)";
+"Continuous" = "Continuous";
+"Unlimited" = "Unlimited";
+
+/* 3DS system language */
+"System language" = "System language";
+
+/* Performance overlay */
+"left" = "left";
+"Fair" = "Fair";
+"Serious" = "Serious";
+"Critical" = "Critical";
+"Nominal" = "Normal";
+
+/* Custom Vita themes */
+"This isn't a PS Vita theme: there is no theme.xml in it." = "This isn't a PS Vita theme: there is no theme.xml in it.";
+"This theme has no home screen pictures Hinoki can show." = "This theme has no home screen pictures Hinoki can show.";
+"The zip could not be opened." = "The zip could not be opened.";
+"Get themes" = "Get themes";
+"Import theme (zip or folder)" = "Import theme (zip or folder)";
+"Remove this theme" = "Remove this theme";
+"Custom themes made for modded PS Vitas work too: a zip or folder with a theme.xml. Get themes opens a library of thousands of them: tap one and Hinoki installs it." = "Custom themes made for modded PS Vitas work too: a zip or folder with a theme.xml. Get themes opens a library of thousands of them: tap one and Hinoki installs it.";
+"Installed %@" = "Installed %@";
+"Theme library" = "Theme library";
+"Downloading…" = "Downloading…";
+
+/* Recomp store */
+"Recomp store" = "Recomp store";
+"Recompiled ports for iPhone; bring your own game files" = "Recompiled ports for iPhone; bring your own game files";
+"Every app here needs your own copy of its game. Hinoki doesn't provide game files." = "Every app here needs your own copy of its game. Hinoki doesn't provide game files.";
+"Try again" = "Try again";
+"Ports from their own projects, installed by your sideloading app (SideStore, AltStore, LiveContainer…) or saved to Files." = "Ports from their own projects, installed by your sideloading app (SideStore, AltStore, LiveContainer…) or saved to Files.";
+"This project has no release yet." = "This project has no release yet.";
+"You need" = "You need";
+"I have my own copy of this game" = "I have my own copy of this game";
+"Latest release" = "Latest release";
+"Install with SideStore" = "Install with SideStore";
+"Install with AltStore" = "Install with AltStore";
+"Install with LiveContainer" = "Install with LiveContainer";
+"Download the app (.ipa)" = "Download the app (.ipa)";
+"This release has no ready iPhone app: the project's page says how to get it." = "This release has no ready iPhone app: the project's page says how to get it.";
+"Release notes" = "Release notes";
+"Looking for the latest release…" = "Looking for the latest release…";
+"Project page" = "Project page";
+"The app is the project's own: Hinoki only fetches its latest release. Install it like any other sideloaded app, then give it your game files as its project page explains." = "The app is the project's own: Hinoki only fetches its latest release. Install it like any other sideloaded app, then give it your game files as its project page explains.";
+
+/* Recomp store: PS Vita ports */
+"%lld items copied into %@." = "%lld items copied into %@.";
+"1. The port" = "1. The port";
+"2. Your game files" = "2. Your game files";
+"Add files (.obb, data folders…)" = "Add files (.obb, data folders…)";
+"Choose your .apk" = "Choose your .apk";
+"Copying your game files…" = "Copying your game files…";
+"Data folder" = "Data folder";
+"Game files are in place" = "Game files are in place";
+"Install the port" = "Install the port";
+"Installation failed." = "Installation failed.";
+"Installed." = "Installed.";
+"Installing…" = "Installing…";
+"No game files yet" = "No game files yet";
+"None of the files this port needs are in this .apk: check its version on the project page." = "None of the files this port needs are in this .apk: check its version on the project page.";
+"OK" = "OK";
+"PS Vita ports that run a game's own code, installed like on a modded Vita. Each needs your own copy of its game: Hinoki doesn't provide game files." = "PS Vita ports that run a game's own code, installed like on a modded Vita. Each needs your own copy of its game: Hinoki doesn't provide game files.";
+"Ports are made for real PS Vitas: some need features Hinoki doesn't have yet, and may not start." = "Ports are made for real PS Vitas: some need features Hinoki doesn't have yet, and may not start.";
+"The .apk could not be opened." = "The .apk could not be opened.";
+"This release has no .vpk: the project's page says how to get it." = "This release has no .vpk: the project's page says how to get it.";
+
+/* Theme library */
+"Most downloaded" = "Most downloaded";
+"Trending" = "Trending";
+"Popular" = "Popular";
+"Newest" = "Newest";
+"No themes found." = "No themes found.";
+"Themes from psvt.ovh, run by its community on donations." = "Themes from psvt.ovh, run by its community on donations.";
+"Search themes" = "Search themes";
+"Sort" = "Sort";
+"The theme library could not be reached: %@" = "The theme library could not be reached: %@";
+"Downloading %@…" = "Downloading %@…";
+"Installing the port's data…" = "Installing the port's data…";
+"GitHub is limiting lookups for now: try again in a few minutes." = "GitHub is limiting lookups for now: try again in a few minutes.";
+"A to Z" = "A to Z";
+"Android" = "Android";
+"Decomps" = "Decomps";
+"Files" = "Files";
+"Kind" = "Kind";
+"Native" = "Native";
+"PS Vita ports that run a game's own code, installed like on a modded Vita. Most need your own copy of the game: Hinoki doesn't provide game files." = "PS Vita ports that run a game's own code, installed like on a modded Vita. Most need your own copy of the game: Hinoki doesn't provide game files.";
+"Reinstall or update the port" = "Reinstall or update the port";
+"Search ports" = "Search ports";
+"The port" = "The port";
+"Unzip an archive into it" = "Unzip an archive into it";
+"Unzipped into %@." = "Unzipped into %@.";
+"Unzipping puts what's inside the archive (a zipped game folder, an .obb) into the data folder." = "Unzipping puts what's inside the archive (a zipped game folder, an .obb) into the data folder.";
+"No game needed" = "No game needed";
+"This DLC needs its zRIF license key (updates don't need one). You can also put it in a .zrif file next to the .pkg, or add its work.bin first (+ › License file)." = "This DLC needs its zRIF license key (updates don't need one). You can also put it in a .zrif file next to the .pkg, or add its work.bin first (+ › License file).";
+"This game needs its zRIF license key (updates don't need one). You can also put it in a .zrif file next to the .pkg, or add its work.bin first (+ › License file)." = "This game needs its zRIF license key (updates don't need one). You can also put it in a .zrif file next to the .pkg, or add its work.bin first (+ › License file).";
+"Where this port's game files go is on its project page." = "Where this port's game files go is on its project page.";
+"Needs the PS Vita shader compiler (libshacccg.suprx): add it in Plugins." = "Needs the PS Vita shader compiler (libshacccg.suprx): add it in Plugins.";
+"Quick-state shortcuts" = "Quick-state shortcuts";
+"Quick-state shortcuts, with a controller, in PS Vita and 3DS games: hold Select + L to save the quick state or Select + R to load it. Holding Select + Start opens the menu in both." = "Quick-state shortcuts, with a controller, in PS Vita and 3DS games: hold Select + L to save the quick state or Select + R to load it. Holding Select + Start opens the menu in both.";
+"Home Screen shortcut" = "Home Screen shortcut";
+"Launch link copied" = "Launch link copied";
+"Open Shortcuts" = "Open Shortcuts";
+"vita3k://launch/%@ is on the clipboard. In Shortcuts, add the Open URLs action, paste the link, then tap Share › Add to Home Screen and pick the game's icon. Vita3K also lists your recent games when you long-press its icon." = "vita3k://launch/%@ is on the clipboard. In Shortcuts, add the Open URLs action, paste the link, then tap Share › Add to Home Screen and pick the game's icon. Vita3K also lists your recent games when you long-press its icon.";
+
+/* 3DS controller mapping */
+"Analog sticks" = "Analog sticks";
+"Controller mapping" = "Controller mapping";
+"Default" = "Default";
+"Guide, quick-state chords and the fast-forward shortcut keep their existing bindings." = "Guide, quick-state chords and the fast-forward shortcut keep their existing bindings.";
+"Invert C-stick Y" = "Invert C-stick Y";
+"Invert Circle Pad Y" = "Invert Circle Pad Y";
+"Physical buttons" = "Physical buttons";
+"Reset controller mapping" = "Reset controller mapping";
+"Swap Circle Pad and C-stick" = "Swap Circle Pad and C-stick";
+"Unassigned" = "Unassigned";
+"Use a touch layout for this game" = "Use a touch layout for this game";
+"With the game layout on, use Edit layout from the in-game menu to move or resize its touch controls." = "With the game layout on, use Edit layout from the in-game menu to move or resize its touch controls.";
+"Keep and preload shaders" = "Keep and preload shaders";
+"D-pad up" = "D-pad up";
+"D-pad down" = "D-pad down";
+"D-pad left" = "D-pad left";
+"D-pad right" = "D-pad right";
+"Start / Menu" = "Start / Menu";
+"Select / Options" = "Select / Options";
+"Select" = "Select";
+"Start" = "Start";
+"JIT ready" = "JIT ready";
+"Touch cursor: move it with the right stick, press R3 or R2 to touch" = "Touch cursor: move it with the right stick, press R3 or R2 to touch";
+"Nintendo Switch games can't start: iOS didn't accept a part of Hinoki. Sign Hinoki again in the app you installed it with, or install it again." = "Nintendo Switch games can't start: iOS didn't accept a part of Hinoki. Sign Hinoki again in the app you installed it with, or install it again.";
+"Nintendo Switch games can't start: a part of Hinoki is missing on this phone. If you just updated, close Hinoki in the app switcher and open it again. If that doesn't help, install Hinoki again over this copy. Don't delete it first, your games and saves are in it." = "Nintendo Switch games can't start: a part of Hinoki is missing on this phone. If you just updated, close Hinoki in the app switcher and open it again. If that doesn't help, install Hinoki again over this copy. Don't delete it first, your games and saves are in it.";
+"Nintendo Switch games need an iPhone XS, XR or newer (A12 chip)." = "Nintendo Switch games need an iPhone XS, XR or newer (A12 chip).";
+"Nintendo Switch games can't start: Hinoki's parts don't belong together. Install it again over this copy." = "Nintendo Switch games can't start: Hinoki's parts don't belong together. Install it again over this copy.";
+"Back to the library" = "Back to the library";

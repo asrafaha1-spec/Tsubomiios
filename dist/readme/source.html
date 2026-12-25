@@ -1,0 +1,133 @@
+<!doctype html>
+<!-- The pictures of the README and the website. Two sheets of 1200 x 675, taken at twice the size as hero.jpg and
+     features.jpg. The games in them are made up. Fonts: Shippori Mincho and Zen Kaku Gothic New (npm @fontsource). -->
+<meta charset="utf-8">
+<style>
+@import url("fonts.css");
+:root { --bg:#16241d; --s1:#1c2e25; --s2:#22392e; --line:#3a5547; --paper:#f1e6d2; --muted:#b3ab99; --wood:#d9b77e; }
+* { box-sizing:border-box; margin:0; }
+body { background:#000; font-family:"Zen Kaku Gothic New",sans-serif; color:var(--paper); }
+.sheet { position:relative; width:1200px; height:675px; background:var(--bg); overflow:hidden; }
+.leaves { position:absolute; inset:0; width:100%; height:100%; }
+.phone { position:absolute; background:#0c120f; border-radius:44px; padding:9px; box-shadow:0 0 0 1.5px #4d6457, 0 30px 50px -18px rgba(0,0,0,.6); }
+.phone > .screen { position:relative; width:100%; height:100%; border-radius:35px; overflow:hidden; background:#000; }
+.land { width:512px; height:246px; }
+.port { width:246px; height:512px; }
+.island { position:absolute; background:#000; border-radius:12px; z-index:9; }
+.port .island { width:66px; height:19px; top:9px; left:81px; }
+.land .island { width:19px; height:66px; left:9px; top:81px; }
+.name { position:absolute; font-family:"Shippori Mincho",serif; font-weight:700; font-size:22px; white-space:nowrap; }
+.b { position:absolute; display:grid; place-items:center; border:1.2px solid rgba(255,255,255,.55); background:rgba(0,0,0,.34); color:#fff; font-weight:700; }
+.r { border-radius:50%; } .p { border-radius:99px; font-size:9px; }
+.stick::after { content:""; width:46%; height:46%; border-radius:50%; background:rgba(255,255,255,.62); }
+/* library */
+.phone > .lib { padding:44px 15px 0; background:linear-gradient(170deg,#27443a,#13201a 62%); }
+.lib h1 { font-family:"Shippori Mincho",serif; font-size:29px; font-weight:800; line-height:1.1; }
+.pill { display:inline-block; margin:8px 0 12px; padding:3px 10px; border-radius:99px; font-size:9.5px; font-weight:700; background:#2f5d42; color:#b9ecc4; }
+.sys { font-size:10.5px; font-weight:700; color:var(--wood); margin:9px 0 5px; }
+.row { display:grid; grid-template-columns:repeat(2,1fr); gap:9px; }
+.card { height:80px; border-radius:13px; position:relative; overflow:hidden; }
+.card svg { position:absolute; inset:0; width:100%; height:100%; }
+.card b { position:absolute; left:9px; bottom:6px; font-size:11.5px; text-shadow:0 1px 3px rgba(0,0,0,.55); }
+/* vita home */
+.bubble { position:absolute; width:62px; height:62px; border-radius:50%; overflow:hidden; box-shadow:0 0 0 2.5px rgba(255,255,255,.85), 0 5px 10px rgba(0,0,0,.35); }
+.bubble svg { width:100%; height:100%; }
+.bubble::after { content:""; position:absolute; left:12%; right:12%; top:4%; height:42%; border-radius:50%; background:linear-gradient(rgba(255,255,255,.72),rgba(255,255,255,.06)); }
+.bl { position:absolute; width:100px; text-align:center; font-size:9.5px; font-weight:500; text-shadow:0 1px 3px rgba(0,0,0,.6); }
+/* lists */
+.phone > .list { padding:42px 12px 0; background:#0d1512; }
+.list h1 { font-size:15px; text-align:center; margin-bottom:10px; font-weight:700; }
+.group { background:#1a2721; border-radius:13px; margin-bottom:10px; }
+.item { display:flex; align-items:center; gap:9px; min-height:36px; padding:6px 11px; font-size:12px; font-weight:500; }
+.item + .item { border-top:1px solid #2b3d34; }
+.item i { font-style:normal; margin-left:auto; color:var(--muted); font-size:10.5px; }
+.dot { width:20px; height:20px; border-radius:6px; flex:none; display:grid; place-items:center; }
+.dot svg { width:12px; height:12px; stroke:#fff; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.sw { margin-left:auto; width:29px; height:17px; border-radius:99px; background:#4f9a63; position:relative; } .sw::after { content:""; position:absolute; right:2px; top:2px; width:13px; height:13px; border-radius:50%; background:#fff; }
+.menu { position:absolute; left:58px; right:26px; top:16px; bottom:16px; border-radius:20px; background:rgba(24,38,32,.93); border:1px solid rgba(255,255,255,.14); padding:12px 14px; }
+.menu header { display:flex; align-items:center; font-size:13px; font-weight:700; } .menu header span { margin-left:auto; background:var(--wood); color:#1b2a22; border-radius:99px; padding:4px 12px; font-size:10.5px; }
+.tabs { display:flex; gap:6px; margin:10px 0 13px; } .tabs span { font-size:10px; padding:4px 12px; border-radius:99px; background:rgba(255,255,255,.1); } .tabs .on { background:var(--paper); color:#1b2a22; font-weight:700; }
+.tools { display:grid; grid-template-columns:repeat(5,1fr); gap:11px 4px; } .tools div { text-align:center; font-size:9.5px; line-height:1.25; } .tools em { display:grid; place-items:center; width:34px; height:34px; margin:0 auto 4px; border-radius:50%; background:linear-gradient(#6d8579,#2f463b); box-shadow:inset 0 1px 0 rgba(255,255,255,.4); }
+.tools svg { width:16px; height:16px; stroke:#fff; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.hud { position:absolute; font-size:8.5px; font-weight:700; background:rgba(0,0,0,.55); border-radius:7px; padding:3px 7px; line-height:1.4; }
+</style>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="train" viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice"><rect width="160" height="90" fill="#1c2350"/><circle cx="118" cy="22" r="11" fill="#ffe9b0"/><path d="M0 58 32 34l22 18 26-26 34 30 20-14 26 20v34H0Z" fill="#2f3b78"/><path d="M0 70h160v20H0Z" fill="#131735"/><rect x="20" y="58" width="96" height="14" rx="5" fill="#e2574c"/><path d="M116 58h8q14 2 18 14h-26Z" fill="#e2574c"/><g fill="#ffe28a"><rect x="28" y="61" width="10" height="5" rx="1"/><rect x="44" y="61" width="10" height="5" rx="1"/><rect x="60" y="61" width="10" height="5" rx="1"/><rect x="76" y="61" width="10" height="5" rx="1"/><rect x="92" y="61" width="10" height="5" rx="1"/></g><path d="M0 74h160" stroke="#7d86c9" stroke-width="1.5"/></symbol>
+  <symbol id="reef" viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice"><rect width="160" height="90" fill="#0f6f86"/><path d="M0 0h160v34q-40 14-80 0T0 34Z" fill="#1c93a5"/><path d="M0 90V70q18-14 34-2t36-4 40 6 50-8v28Z" fill="#0a4a5e"/><g fill="#ff9d5c"><path d="M84 42q14-12 28 0-14 12-28 0Zm-10-8 12 8-12 8Z"/></g><circle cx="105" cy="40" r="1.8" fill="#0a2c38"/><g stroke="#ff7f8e" stroke-width="4" stroke-linecap="round" fill="none"><path d="M28 74V56m0 8 8-7m-8 3-7-6"/></g><g fill="#d3f4f7" opacity=".7"><circle cx="122" cy="30" r="2.4"/><circle cx="128" cy="21" r="1.7"/></g></symbol>
+  <symbol id="garden" viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice"><rect width="160" height="90" fill="#bfe4ee"/><circle cx="34" cy="22" r="10" fill="#fff3bf"/><path d="M0 56q40-20 80-4t80-8v46H0Z" fill="#79bb62"/><path d="M0 72q50-14 92-2t68-6v26H0Z" fill="#569a4a"/><path d="M104 60V38l18-14 18 14v22Z" fill="#fff6e4"/><path d="m99 41 23-19 23 19" fill="none" stroke="#c85a48" stroke-width="6" stroke-linejoin="round"/><rect x="117" y="46" width="10" height="14" fill="#8a5a3c"/><g fill="#ef6f86"><circle cx="24" cy="74" r="4"/><circle cx="44" cy="80" r="4"/><circle cx="66" cy="75" r="4"/></g><rect x="54" y="52" width="9" height="15" rx="4" fill="#3d5a9b"/><circle cx="58.500" cy="48" r="5" fill="#ffd9b5"/></symbol>
+  <symbol id="moth" viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice"><rect width="160" height="90" fill="#4b2c56"/><circle cx="80" cy="44" r="34" fill="#6d3f74"/><g fill="#f3c983"><path d="M80 44Q52 8 36 30q-6 22 44 22Z"/><path d="M80 44q28-36 44-14 6 22-44 22Z"/><path d="M80 50q-26 0-24 20 16 8 24-14Zm0 0q26 0 24 20-16 8-24-14Z" fill="#e39a6a"/></g><rect x="77.500" y="34" width="5" height="32" rx="2.500" fill="#2a1830"/></symbol>
+  <symbol id="kite" viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice"><rect width="160" height="90" fill="#6fc3e6"/><path d="M0 64h160v26H0Z" fill="#2f86b8"/><path d="M14 66q26-34 60-20t54 20Z" fill="#6ab85f"/><path d="M50 52q14-22 28-3l-3 17H52Z" fill="#c9a878"/><g fill="#fff" opacity=".85"><ellipse cx="128" cy="20" rx="17" ry="5"/><ellipse cx="22" cy="15" rx="13" ry="4"/></g><path d="m104 16 15 13-9 17-15-12Z" fill="#e8584f"/><path d="m104 16 6 30M95 34l24-5" stroke="#fff" stroke-width="1.4"/><path d="M110 46q-10 10-32 9" fill="none" stroke="#fff" stroke-width="1"/><rect x="72" y="46" width="7" height="12" rx="3" fill="#2a4a86"/><circle cx="75.500" cy="43" r="4" fill="#ffd9b5"/></symbol>
+  <symbol id="lantern" viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice"><rect width="160" height="90" fill="#7a2f2a"/><path d="M0 90V62l26-18 24 16 28-24 30 26 22-12 30 18v22Z" fill="#4e1c1d"/><path d="M0 12q80 22 160 0" stroke="#2f0f12" stroke-width="2" fill="none"/><g fill="#ffb84d"><rect x="28" y="20" width="16" height="21" rx="7"/><rect x="72" y="25" width="16" height="21" rx="7"/><rect x="116" y="20" width="16" height="21" rx="7"/></g></symbol>
+</defs></svg>
+
+<section class="sheet" id="hero">
+  <svg class="leaves" viewBox="0 0 1200 675"><g fill="#1c2e25"><path d="M600 -70C770 150 770 480 600 760 430 480 430 150 600 -70Z" fill="#22392e"/><path d="M600 760C300 700 60 470 20 130 330 170 560 420 600 760Z"/><path d="M600 760c300-60 540-290 580-630C870 170 640 420 600 760Z"/></g></svg>
+  <div class="phone port" style="left:52px;top:62px"><div class="screen lib"><div class="island"></div>
+    <h1>Hinoki</h1><span class="pill">JIT ready</span>
+    <p class="sys" style="margin-top:0">PS Vita</p><div class="row"><div class="card"><svg><use href="#train"/></svg><b>Night Line</b></div><div class="card"><svg><use href="#reef"/></svg><b>Low Tide</b></div></div>
+    <p class="sys">Nintendo 3DS</p><div class="row"><div class="card"><svg><use href="#garden"/></svg><b>Plot 12</b></div><div class="card"><svg><use href="#moth"/></svg><b>Moth Hour</b></div></div>
+    <p class="sys">Nintendo Switch</p><div class="row"><div class="card"><svg><use href="#kite"/></svg><b>Kite Island</b></div><div class="card"><svg><use href="#lantern"/></svg><b>Red Lantern</b></div></div>
+  </div></div>
+  <p class="name" style="left:52px;top:592px;width:246px;text-align:center">One library</p>
+
+  <div class="phone land" style="left:344px;top:34px"><div class="screen"><div class="island"></div>
+    <svg style="position:absolute;inset:0;width:100%;height:100%"><use href="#train"/></svg>
+    <span class="b p" style="left:44px;top:12px;width:52px;height:20px">L</span><span class="b p" style="right:30px;top:12px;width:52px;height:20px">R</span>
+    <span class="b r stick" style="left:52px;bottom:18px;width:60px;height:60px"></span><span class="b r stick" style="right:104px;bottom:14px;width:52px;height:52px"></span>
+    <svg style="position:absolute;left:50px;top:62px" width="66" height="66" viewBox="0 0 66 66"><path d="M23 3h20v20h20v20H43v20H23V43H3V23h20Z" fill="rgba(0,0,0,.34)" stroke="rgba(255,255,255,.55)" stroke-width="1.200" stroke-linejoin="round"/></svg>
+    <svg style="position:absolute;right:26px;top:74px" width="84" height="84" viewBox="0 0 84 84" fill="rgba(0,0,0,.34)" stroke="rgba(255,255,255,.55)" stroke-width="1.200"><circle cx="42" cy="14" r="13"/><circle cx="70" cy="42" r="13"/><circle cx="42" cy="70" r="13"/><circle cx="14" cy="42" r="13"/><g fill="none" stroke-width="2.200" stroke-linejoin="round" stroke-linecap="round"><path d="m42 8.500 5.500 9.500h-11Z" stroke="#7fd6a4"/><circle cx="70" cy="42" r="5.500" stroke="#f08a86"/><path d="m38 66 8 8m0-8-8 8" stroke="#9db7f0"/><rect x="9" y="37" width="10" height="10" stroke="#e8a5d8"/></g></svg>
+  </div></div>
+  <p class="name" style="left:344px;top:290px;width:512px;text-align:center">PS Vita</p>
+
+  <div class="phone land" style="left:344px;top:346px"><div class="screen"><div class="island"></div>
+    <svg style="position:absolute;inset:0;width:100%;height:100%"><use href="#kite"/></svg>
+    <span class="b p" style="left:44px;top:12px;width:44px;height:19px">ZL</span><span class="b p" style="left:94px;top:12px;width:38px;height:19px">L</span><span class="b p" style="right:30px;top:12px;width:44px;height:19px">ZR</span><span class="b p" style="right:80px;top:12px;width:38px;height:19px">R</span>
+    <span class="b r stick" style="left:46px;top:50px;width:64px;height:64px"></span><span class="b r stick" style="right:92px;bottom:14px;width:54px;height:54px"></span>
+    <svg style="position:absolute;left:78px;bottom:14px" width="70" height="70" viewBox="0 0 70 70" fill="rgba(0,0,0,.34)" stroke="rgba(255,255,255,.55)" stroke-width="1.200"><circle cx="35" cy="12" r="11"/><circle cx="58" cy="35" r="11"/><circle cx="35" cy="58" r="11"/><circle cx="12" cy="35" r="11"/><g fill="#fff" stroke="none"><path d="m35 8 4 6h-8Zm0 54 4-6h-8ZM8 35l6-4v8Zm54 0-6-4v8Z"/></g></svg>
+    <span class="b r" style="right:54px;top:48px;width:27px;height:27px;font-size:12px">X</span><span class="b r" style="right:26px;top:76px;width:27px;height:27px;font-size:12px">A</span><span class="b r" style="right:54px;top:104px;width:27px;height:27px;font-size:12px">B</span><span class="b r" style="right:82px;top:76px;width:27px;height:27px;font-size:12px">Y</span>
+  </div></div>
+  <p class="name" style="left:344px;top:602px;width:512px;text-align:center">Nintendo Switch</p>
+
+  <div class="phone port" style="left:902px;top:62px"><div class="screen"><div class="island"></div>
+    <svg style="position:absolute;left:0;top:44px;width:228px;height:137px"><use href="#garden"/></svg>
+    <div style="position:absolute;left:23px;top:186px;width:182px;height:137px;background:#e9dcc0;color:#3b4a35;padding:11px"><b style="font-size:11.5px">Today's jobs</b><div style="margin-top:7px;display:grid;gap:6px;font-size:10.5px;font-weight:500"><span style="background:#fff8e8;border-radius:6px;padding:5px 8px">Water the roses</span><span style="background:#fff8e8;border-radius:6px;padding:5px 8px">Mend the fence</span><span style="background:#cfe3b4;border-radius:6px;padding:5px 8px">Visit the market</span></div></div>
+    <span class="b p" style="left:12px;top:335px;width:56px;height:19px">L</span><span class="b p" style="right:12px;top:335px;width:56px;height:19px">R</span>
+    <span class="b r stick" style="left:18px;top:363px;width:58px;height:58px"></span>
+    <svg style="position:absolute;left:46px;top:426px" width="52" height="52" viewBox="0 0 66 66"><path d="M23 3h20v20h20v20H43v20H23V43H3V23h20Z" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.600" stroke-linejoin="round"/></svg>
+    <span class="b r" style="right:46px;top:366px;width:28px;height:28px;font-size:12px">X</span><span class="b r" style="right:16px;top:394px;width:28px;height:28px;font-size:12px">A</span><span class="b r" style="right:46px;top:422px;width:28px;height:28px;font-size:12px">B</span><span class="b r" style="right:76px;top:394px;width:28px;height:28px;font-size:12px">Y</span>
+  </div></div>
+  <p class="name" style="left:902px;top:592px;width:246px;text-align:center">Nintendo 3DS</p>
+</section>
+
+<section class="sheet" id="features">
+  <svg class="leaves" viewBox="0 0 1200 675"><path d="M1240 740C880 700 600 470 520 60 900 90 1190 350 1240 740Z" fill="#1c2e25"/><path d="M-60 760C-20 420 200 200 560 150 520 470 290 700-60 760Z" fill="#22392e"/></svg>
+  <div class="phone land" style="left:52px;top:34px"><div class="screen" style="background:linear-gradient(160deg,#3b7a63,#1c3f36 70%)"><div class="island"></div>
+    <div style="position:absolute;left:0;right:0;top:0;height:24px;background:rgba(0,0,0,.28);font-size:10px;font-weight:700;text-align:right;padding:5px 26px">9:41</div>
+    <div class="bubble" style="left:96px;top:38px"><svg><use href="#train"/></svg></div><p class="bl" style="left:77px;top:106px">Night Line</p>
+    <div class="bubble" style="left:216px;top:38px"><svg><use href="#kite"/></svg></div><p class="bl" style="left:197px;top:106px">Kite Island</p>
+    <div class="bubble" style="left:336px;top:38px"><svg><use href="#garden"/></svg></div><p class="bl" style="left:317px;top:106px">Plot 12</p>
+    <div class="bubble" style="left:156px;top:132px"><svg><use href="#moth"/></svg></div><p class="bl" style="left:137px;top:200px">Moth Hour</p>
+    <div class="bubble" style="left:276px;top:132px"><svg><use href="#lantern"/></svg></div><p class="bl" style="left:257px;top:200px">Red Lantern</p>
+    <div class="bubble" style="left:396px;top:132px"><svg><use href="#reef"/></svg></div><p class="bl" style="left:377px;top:200px">Low Tide</p>
+  </div></div>
+  <p class="name" style="left:52px;top:290px;width:512px;text-align:center">A home screen like the PS Vita's</p>
+
+  <div class="phone land" style="left:52px;top:346px"><div class="screen"><div class="island"></div><svg style="position:absolute;inset:0;width:100%;height:100%"><use href="#kite"/></svg>
+    <div class="menu"><header>Kite Island<span>Back to game</span></header><div class="tabs"><span>Game</span><span>Speed</span><span class="on">Tools</span><span>Controls</span></div>
+      <div class="tools"><div><em><svg viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v11H3Z"/><circle cx="12" cy="13" r="3.500"/></svg></em>Screenshot</div><div><em><svg viewBox="0 0 24 24"><rect x="3" y="6" width="12" height="12" rx="2"/><path d="m15 11 6-3v8l-6-3"/></svg></em>Save clip</div><div><em><svg viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4Z"/><path d="M8 9h8M8 12h5"/></svg></em>Live translation</div><div><em><svg viewBox="0 0 24 24"><path d="M4 20V10m6 10V4m6 16v-7m5 7H2"/></svg></em>Session stats</div><div><em><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3m-1.500-1.500h3M16 12.500h.1"/></svg></em>Gamepads</div></div></div>
+  </div></div>
+  <p class="name" style="left:52px;top:602px;width:512px;text-align:center">One menu in every game</p>
+
+  <div class="phone port" style="left:628px;top:62px"><div class="screen list"><div class="island"></div><h1>Red Lantern</h1>
+    <div class="group"><div class="item"><span class="dot" style="background:#4b7fb8"><svg viewBox="0 0 24 24"><path d="M12 4v12m-5-5 5 5 5-5M5 20h14"/></svg></span>Updates &amp; DLC<i>3</i></div><div class="item"><span class="dot" style="background:#8a63b3"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M6 6l12 12M18 6 6 18"/></svg></span>Mods<i>2</i></div><div class="item"><span class="dot" style="background:#c98b3b"><svg viewBox="0 0 24 24"><path d="m5 19 9-9m2-6v4m-2-2h4m1 6v3m-1.500-1.500h3"/></svg></span>Cheats<i>5</i></div></div>
+    <div class="group"><div class="item">Resolution<i>1x</i></div><div class="item">MetalFX<span class="sw"></span></div><div class="item">Frame generation<span class="sw"></span></div></div>
+    <div class="group"><div class="item">Export save data</div><div class="item">Import save data</div><div class="item">Delete save data</div></div>
+  </div></div>
+  <p class="name" style="left:608px;top:592px;width:286px;text-align:center">Every game, its own page</p>
+
+  <div class="phone port" style="left:912px;top:62px"><div class="screen list"><div class="island"></div><h1>Mod library</h1>
+    <div class="group"><div class="item"><span class="dot" style="overflow:hidden;width:30px;height:30px;border-radius:8px"><svg style="width:100%;height:100%;stroke:none"><use href="#train"/></svg></span><div>60 FPS patch<br><small style="color:var(--muted)">PS Vita</small></div><i style="color:var(--wood);font-weight:700">Get</i></div><div class="item"><span class="dot" style="overflow:hidden;width:30px;height:30px;border-radius:8px"><svg style="width:100%;height:100%;stroke:none"><use href="#garden"/></svg></span><div>English text<br><small style="color:var(--muted)">3DS</small></div><i style="color:var(--wood);font-weight:700">Get</i></div><div class="item"><span class="dot" style="overflow:hidden;width:30px;height:30px;border-radius:8px"><svg style="width:100%;height:100%;stroke:none"><use href="#kite"/></svg></span><div>Sharper picture<br><small style="color:var(--muted)">Switch</small></div><i>Added</i></div></div>
+    <div class="group"><div class="item"><span class="dot" style="overflow:hidden;width:30px;height:30px;border-radius:8px"><svg style="width:100%;height:100%;stroke:none"><use href="#moth"/></svg></span><div>HD textures<br><small style="color:var(--muted)">3DS</small></div><i style="color:var(--wood);font-weight:700">Get</i></div><div class="item"><span class="dot" style="overflow:hidden;width:30px;height:30px;border-radius:8px"><svg style="width:100%;height:100%;stroke:none"><use href="#reef"/></svg></span><div>Uncut version<br><small style="color:var(--muted)">PS Vita</small></div><i style="color:var(--wood);font-weight:700">Get</i></div></div>
+  </div></div>
+  <p class="name" style="left:912px;top:592px;width:246px;text-align:center">Mods in one tap</p>
+</section>

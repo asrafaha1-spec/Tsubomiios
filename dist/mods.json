@@ -1,0 +1,674 @@
+{
+  "version": 1,
+  "mods": [
+    {
+      "id": "aat-steam-enhanced",
+      "system": "3ds",
+      "name": "Steam Enhanced",
+      "game": "Phoenix Wright: Ace Attorney Trilogy (US)",
+      "titleIds": [
+        "0004000000138F00"
+      ],
+      "author": "Akoi89",
+      "summary": "Brings the Steam release's improvements to the 3DS trilogy. Shows \"Steam Enhanced\" on the title screen when it's loaded.",
+      "repo": "Akoi89/aat-3ds-steam-enhanced",
+      "asset": "LayeredFS\\.zip$",
+      "tags": [
+        "enhancement"
+      ]
+    },
+    {
+      "id": "pmd-super-cutsceneless",
+      "system": "3ds",
+      "name": "Cutsceneless Hack",
+      "game": "Pokémon Super Mystery Dungeon (US, EU)",
+      "titleIds": [
+        "0004000000174600",
+        "0004000000174400"
+      ],
+      "author": "SBDWolf",
+      "summary": "Cuts the long story cutscenes down so you get to the dungeons faster. Made for speedrunning, nice for replays.",
+      "repo": "SBDWolf/PMD-Super-Cutsceneless-Hack",
+      "asset": "^luma\\.zip$",
+      "tags": [
+        "quality of life"
+      ]
+    },
+    {
+      "id": "mm3d-project-restoration",
+      "system": "3ds",
+      "name": "Project Restoration",
+      "game": "The Legend of Zelda: Majora's Mask 3D",
+      "titleIds": [
+        "0004000000125500",
+        "0004000000125600",
+        "0004000000125400"
+      ],
+      "author": "leoetlino",
+      "summary": "Undoes many of the remake's changes: Zora swimming, Deku hops, the bosses, the Song of Double Time and more, as on the N64.",
+      "repo": "leoetlino/project-restoration",
+      "page": "https://restoration.zora.re/",
+      "install": false,
+      "notes": "Released as a .7z with folders for each game version. Follow the setup on its page: the files for your version go on the game's Mods page (Add a mod).",
+      "tags": [
+        "restoration"
+      ]
+    },
+    {
+      "id": "mc3ds-modern",
+      "system": "3ds",
+      "name": "Modernization MegaPack",
+      "game": "Minecraft: New Nintendo 3DS Edition",
+      "titleIds": [
+        "00040000001B8700",
+        "000400000017CA00",
+        "000400000017FD00"
+      ],
+      "author": "wyndchyme",
+      "summary": "Modernizes the game: post-1.14 textures throughout, a new look for the UI and icons, the original Minecraft font back, and more.",
+      "repo": "wyndchyme/mc3ds-modern",
+      "assets": {
+        "00040000001B8700": "USA\\.zip$",
+        "000400000017CA00": "EUR\\.zip$",
+        "000400000017FD00": "JPN\\.zip$"
+      },
+      "notes": "Needs the game's update 1.9.19 installed. The Classic texture pack needs the DLC. The pack's optional plugin part is for Luma on a real 3DS and isn't used here.",
+      "tags": [
+        "textures",
+        "enhancement"
+      ]
+    },
+    {
+      "id": "puyo-puyo-tetris-en",
+      "system": "3ds",
+      "name": "English translation",
+      "game": "Puyo Puyo Tetris (Japan)",
+      "titleIds": [
+        "0004000000101200"
+      ],
+      "author": "Akoi89",
+      "summary": "Sega's official English text and voices carried onto the Japanese 3DS release.",
+      "repo": "Akoi89/puyopuyotetris-3ds-english-patch",
+      "asset": "^PuyoPuyoTetris-LayeredFS\\.zip$",
+      "notes": "The page also has a Japanese-voices version and patched DLC; install the game's Japanese update before playing.",
+      "tags": [
+        "translation"
+      ]
+    },
+    {
+      "id": "saiki-k-en",
+      "system": "3ds",
+      "kind": "xdelta",
+      "name": "English translation",
+      "game": "The Disastrous Life of Saiki K.: Shijou Saidai no Psi Nan (Japan)",
+      "titleIds": [
+        "00040000001A0D00"
+      ],
+      "author": "omarxi",
+      "summary": "A full English translation: quests, menus and system text.",
+      "repo": "omarxi/saiki-k-historys-greatest-disaster-en",
+      "asset": "\\.xdelta$",
+      "base": "a decrypted .3ds of the Japanese game",
+      "resultSHA256": "47882bb391e00779f51098a7a33caf46465b1c006d48f2abaae28f24a7419dd6",
+      "tags": [
+        "translation"
+      ]
+    },
+    {
+      "id": "rocket-slime-3ds-en",
+      "system": "3ds",
+      "kind": "xdelta",
+      "name": "English translation (fix-up)",
+      "game": "Slime MoriMori Dragon Quest 3 (Rocket Slime 3DS, Japan)",
+      "titleIds": [
+        "000400000005C300"
+      ],
+      "author": "Akoi89 (on Team Rocket Slime's translation)",
+      "summary": "The fan English translation of the 3DS Rocket Slime, with fixes on top.",
+      "repo": "Akoi89/rocketslime-3ds-english-fixup",
+      "asset": "fixup\\d+\\.xdelta$",
+      "base": "a decrypted .cci of the Japanese game, 393,957,376 bytes (made with Batch CIA 3DS Decryptor)",
+      "resultSHA256": "0bcba4cd443993b71238204142f549c9ee6649aa3799b1a5d08e9a5d6e878dce",
+      "tags": [
+        "translation"
+      ]
+    },
+    {
+      "id": "dqxi-3ds-en",
+      "system": "3ds",
+      "name": "English patch",
+      "game": "Dragon Quest XI (3DS, Japan)",
+      "titleIds": [
+        "0004000000199200"
+      ],
+      "author": "Exhilo62",
+      "summary": "An unofficial English patch for the Japanese 3DS Dragon Quest XI, with an optional HD texture pack for emulators.",
+      "repo": "Exhilo62/DQXI-3DS-English-Patch",
+      "install": false,
+      "notes": "Made with the project's own patcher (Windows, Linux, macOS or Android) from a decrypted Japanese copy; the patched game it makes can then be imported.",
+      "tags": [
+        "translation"
+      ]
+    },
+    {
+      "id": "tgaa-3ds-en",
+      "system": "3ds",
+      "name": "English (official text and voices)",
+      "game": "Dai Gyakuten Saiban 1 & 2 (The Great Ace Attorney, Japan)",
+      "titleIds": [],
+      "author": "Akoi89",
+      "summary": "Capcom's official English text, voices and art from The Great Ace Attorney Chronicles, on the Japanese 3DS games, DLC included.",
+      "repo": "Akoi89/tgaa-3ds-english-patch",
+      "install": false,
+      "notes": "Several parts (base, update and DLC for each game): follow the README on its page. The patches apply with Hinoki's patcher; the .cia files install from the library's + button.",
+      "tags": [
+        "translation"
+      ]
+    },
+    {
+      "id": "dqmj3p-en",
+      "system": "3ds",
+      "name": "English translation (fixed)",
+      "game": "Dragon Quest Monsters: Joker 3 Professional (Japan)",
+      "titleIds": [],
+      "author": "Akoi89",
+      "summary": "A corrected rebuild of the 2021 fan English translation.",
+      "repo": "Akoi89/DQMJ3P-english-fixed",
+      "install": false,
+      "notes": "Two patches, one for the game and one for its update: apply each with Hinoki's patcher as its page explains.",
+      "tags": [
+        "translation"
+      ]
+    },
+    {
+      "id": "ocarina-reframed-dual",
+      "system": "3ds",
+      "name": "Ocarina ReFramed (two screens)",
+      "game": "The Legend of Zelda: Ocarina of Time 3D",
+      "titleIds": [
+        "0004000000033500",
+        "0004000000033600",
+        "0004000000033400",
+        "000400000008F900",
+        "000400000008F800"
+      ],
+      "author": "OTPR26",
+      "summary": "A controller-friendly HUD with its own graphics and an Options menu on the top screen, keeping the 3DS's two-screen layout.",
+      "repo": "OTPR26/OOT3DHud",
+      "asset": "Dual-Screen-Mods\\.zip$",
+      "notes": "Brings its own HUD textures: Hinoki turns custom textures on for the game. Start from a normal boot (not a save state made before) and don't combine it with another code patch for the game.",
+      "tags": [
+        "enhancement",
+        "hud"
+      ]
+    },
+    {
+      "id": "ocarina-reframed-single",
+      "system": "3ds",
+      "name": "Ocarina ReFramed (one screen)",
+      "game": "The Legend of Zelda: Ocarina of Time 3D",
+      "titleIds": [
+        "0004000000033500",
+        "0004000000033600",
+        "0004000000033400",
+        "000400000008F900",
+        "000400000008F800"
+      ],
+      "author": "OTPR26",
+      "summary": "The same controller-friendly HUD made for playing on one screen: items, gear, map, save and options in one pause menu.",
+      "repo": "OTPR26/OOT3DHud",
+      "asset": "Single-Screen-Mods\\.zip$",
+      "notes": "Pick this or the two-screen version, not both. Brings its own HUD textures: Hinoki turns custom textures on for the game. Start from a normal boot, not an older save state.",
+      "tags": [
+        "enhancement",
+        "hud"
+      ]
+    },
+    {
+      "id": "mm3d-n64-ost",
+      "system": "3ds",
+      "name": "N64 soundtrack",
+      "game": "The Legend of Zelda: Majora's Mask 3D (US, EU)",
+      "titleIds": [
+        "0004000000125500",
+        "0004000000125600"
+      ],
+      "author": "DeathWrench",
+      "summary": "Replaces the 3DS soundtrack, which has heavy reverb and songs that sound off, with the original N64 music.",
+      "repo": "DeathWrench/Majora-s-Mask-N64-OST-to-3DS",
+      "asset": "\\.zip$",
+      "notes": "About 240 MB. Goes well with Project Restoration. Shop, boat, milk bar and minigame music stay as the 3DS has them.",
+      "tags": [
+        "music",
+        "restoration"
+      ]
+    },
+    {
+      "id": "eve-burst-error-r-en",
+      "system": "vita",
+      "name": "English translation",
+      "game": "EVE burst error R",
+      "titleIds": [
+        "PCSG00817"
+      ],
+      "author": "fiksr",
+      "summary": "A complete English translation of the Japan-only remake.",
+      "repo": "fiksr/eve-burst-error-r-vita-english-patch",
+      "asset": "rePatch\\.zip$",
+      "tags": [
+        "translation"
+      ]
+    },
+    {
+      "id": "gnosia-en",
+      "system": "vita",
+      "name": "English translation (beta)",
+      "game": "Gnosia",
+      "titleIds": [
+        "PCSG01277"
+      ],
+      "author": "fiksr",
+      "summary": "An English translation of the original Vita release of Gnosia. Still in beta.",
+      "repo": "fiksr/gnosia-vita-english-patch",
+      "asset": "rePatch\\.zip$",
+      "prerelease": true,
+      "tags": [
+        "translation"
+      ]
+    },
+    {
+      "id": "our-world-is-ended-en",
+      "system": "vita",
+      "name": "English translation (beta)",
+      "game": "Our World Is Ended",
+      "titleIds": [
+        "PCSG01076"
+      ],
+      "author": "fiksr",
+      "summary": "An English translation of the Japanese Vita release, with the chapter and ending title cards translated too.",
+      "repo": "fiksr/our-world-is-ended-vita-english-patch",
+      "asset": "rePatch_Full\\.zip$",
+      "prerelease": true,
+      "tags": [
+        "translation"
+      ]
+    },
+    {
+      "id": "battride-war-genesis-en",
+      "system": "vita",
+      "name": "English translation",
+      "game": "Kamen Rider: Battride War Genesis",
+      "titleIds": [
+        "PCSG00675"
+      ],
+      "author": "irxd",
+      "summary": "An English translation for update 1.02.",
+      "repo": "irxd/battride-vita-en",
+      "install": false,
+      "notes": "Applied to your own decrypted game files with the project's web patcher on a computer; the result goes on the game's Mods page.",
+      "tags": [
+        "translation"
+      ]
+    },
+    {
+      "id": "nisekoi-yomeiri-en",
+      "system": "vita",
+      "name": "English translation",
+      "game": "Nisekoi: Yomeiri!?",
+      "titleIds": [
+        "PCSG00397"
+      ],
+      "author": "LevelHeadDeveloper",
+      "summary": "An English translation of the Nisekoi visual novel.",
+      "repo": "LevelHeadDeveloper/YomeiriEnglishPatch",
+      "install": false,
+      "notes": "The release on GitHub is an xdelta patch for a decrypted dump; the project's page links a rePatch version, which goes on the game's Mods page.",
+      "tags": [
+        "translation"
+      ]
+    },
+    {
+      "id": "desire-remaster-en",
+      "system": "vita",
+      "name": "English translation",
+      "game": "DESIRE remaster ver.",
+      "titleIds": [
+        "PCSG00959"
+      ],
+      "author": "fiksr",
+      "summary": "An English translation of the Vita remaster.",
+      "repo": "fiksr/desire-remaster-vita-english-patch",
+      "asset": "data1_rePatch\\.zip$",
+      "notes": "For the game's update 1.01 (install the update first).",
+      "tags": [
+        "translation"
+      ]
+    },
+    {
+      "id": "tokyo-ghoul-jail-en",
+      "system": "vita",
+      "name": "English translation",
+      "game": "Tokyo Ghoul: Jail",
+      "titleIds": [
+        "PCSG00615"
+      ],
+      "author": "AshnageNarnesfugen",
+      "summary": "An English fan translation for version 1.00 of the Japanese release.",
+      "repo": "AshnageNarnesfugen/tokyo-ghoul-jail-english",
+      "install": false,
+      "notes": "Applied to the game's files with the included script on a computer; the result goes on the game's Mods page.",
+      "tags": [
+        "translation"
+      ]
+    },
+    {
+      "id": "cross-ange-en",
+      "system": "vita",
+      "name": "English translation",
+      "game": "Cross Ange: Rondo of Angel and Dragon",
+      "titleIds": [
+        "PCSG00597"
+      ],
+      "author": "retro-trans",
+      "summary": "An English translation of the Japanese Vita release (v1.00).",
+      "repo": "retro-trans/Cross-Ange",
+      "install": false,
+      "notes": "Applied with the project's Retro Trans Tools or xdelta patches on a computer; see its page.",
+      "tags": [
+        "translation"
+      ]
+    },
+    {
+      "id": "dungeon-travelers-2-2-en",
+      "system": "vita",
+      "name": "English translation (beta)",
+      "game": "Dungeon Travelers 2-2",
+      "titleIds": [
+        "PCSG00841"
+      ],
+      "author": "fiksr",
+      "summary": "An English localization backport for the Japanese Vita release.",
+      "repo": "fiksr/dungeon-travelers-2-2-vita-english-patch",
+      "asset": "EN_Patch_Lite\\.zip$",
+      "prerelease": true,
+      "notes": "This is the Lite version (scripts, fonts and menus). The Full version on the mod's page also replaces the English banners in the CGs (about 540 MB).",
+      "tags": [
+        "translation"
+      ]
+    },
+    {
+      "id": "pso-nova-60fps",
+      "system": "vita",
+      "kind": "patchfile",
+      "name": "60 FPS",
+      "game": "Phantasy Star Nova",
+      "titleIds": [
+        "PCSG00351"
+      ],
+      "author": "stiben7",
+      "summary": "Unlocks 60 FPS (the game caps itself at 30).",
+      "repo": "stiben7/psn-vita3k-patches",
+      "patchFiles": {
+        "1.05": "https://raw.githubusercontent.com/stiben7/psn-vita3k-patches/main/patches/PCSG00351_60FPS.txt"
+      },
+      "notes": "For the game's version 1.05 only. Pairs with the camera patch below.",
+      "tags": [
+        "60 fps",
+        "performance"
+      ]
+    },
+    {
+      "id": "pso-nova-camera",
+      "system": "vita",
+      "kind": "patchfile",
+      "name": "Camera sensitivity for 60 FPS",
+      "game": "Phantasy Star Nova",
+      "titleIds": [
+        "PCSG00351"
+      ],
+      "author": "stiben7",
+      "summary": "Sets the right-stick camera to 65% so it doesn't swing too fast at 60 FPS.",
+      "repo": "stiben7/psn-vita3k-patches",
+      "patchFiles": {
+        "1.05": "https://raw.githubusercontent.com/stiben7/psn-vita3k-patches/main/patches/PCSG00351_CAMERA.txt"
+      },
+      "notes": "For version 1.05, with the 60 FPS patch.",
+      "tags": [
+        "60 fps"
+      ]
+    },
+    {
+      "id": "catherine-fb-fogfix",
+      "system": "vita",
+      "kind": "patchfile",
+      "name": "Night 3 and Stage 6 freeze fix",
+      "game": "Catherine: Full Body",
+      "titleIds": [
+        "PCSG01179"
+      ],
+      "author": "gabew100",
+      "summary": "Fixes the freezes on the Stage 3 Torture Chamber card at the start of night 3 and when Stage 6 (Clock Tower) loads.",
+      "repo": "gabew100/catherine-full-body-vita3k-patch",
+      "patchFiles": {
+        "1.03": "https://raw.githubusercontent.com/gabew100/catherine-full-body-vita3k-patch/main/v1.03/PCSG01179_fogfix_v103.txt",
+        "1.00": "https://raw.githubusercontent.com/gabew100/catherine-full-body-vita3k-patch/main/v1.00/PCSG01179_fogfix_v100.txt"
+      },
+      "notes": "Picks the file for your version (1.00, or 1.03 which the English patch is built on).",
+      "tags": [
+        "fix"
+      ]
+    },
+    {
+      "id": "p4g-patches",
+      "system": "vita",
+      "name": "Intro skip, mod support, easy fishing",
+      "game": "Persona 4 Golden",
+      "titleIds": [
+        "PCSE00120",
+        "PCSB00245",
+        "PCSG00563"
+      ],
+      "author": "zarroboogs",
+      "summary": "Skips the boot logos and intro, loads mods from mod.cpk (several at once on the US version), and makes fishing and bug catching easy (US version).",
+      "repo": "zarroboogs/p4g-patches",
+      "install": false,
+      "notes": "These patch the game's decrypted eboot on a computer; the patched eboot.bin (and any mod.cpk) then goes on the game's Mods page.",
+      "tags": [
+        "quality of life",
+        "mod support"
+      ]
+    },
+    {
+      "id": "pxd-patches",
+      "system": "vita",
+      "name": "Auto play, intro skip, mod support",
+      "game": "Persona 3 / 4 / 5 Dancing (US)",
+      "titleIds": [
+        "PCSE00764",
+        "PCSE01274",
+        "PCSE01275"
+      ],
+      "author": "zarroboogs",
+      "summary": "Auto play (a Perfect on every note), intro skip, and mod.cpk support for the Dancing games.",
+      "repo": "zarroboogs/pXd-patches",
+      "install": false,
+      "notes": "These patch the game's decrypted eboot on a computer; the patched eboot.bin then goes on the game's Mods page.",
+      "tags": [
+        "quality of life",
+        "mod support"
+      ]
+    },
+    {
+      "id": "shin-gundam-musou-en",
+      "system": "vita",
+      "name": "English translation",
+      "game": "Shin Gundam Musou",
+      "titleIds": [
+        "PCSG00278"
+      ],
+      "author": "irxd",
+      "summary": "An English translation of the Japanese Vita release, DLC included.",
+      "repo": "irxd/shin-gundam-musou-en",
+      "install": false,
+      "notes": "For game version 1.00 or 1.02. The patches are applied to your own game files with the project's web patcher on a computer; the patched files then go on the game's Mods page.",
+      "tags": [
+        "translation"
+      ]
+    },
+    {
+      "id": "gundam-breaker-en",
+      "system": "vita",
+      "name": "English translation (early)",
+      "game": "Gundam Breaker",
+      "titleIds": [
+        "PCSG00126"
+      ],
+      "author": "irxd",
+      "summary": "An early English translation of the Japanese Vita release.",
+      "repo": "irxd/gundam-breaker-vita-en",
+      "install": false,
+      "notes": "For version 1.00 or the 1.02 update. Applied to your own game files with the project's web patcher on a computer; the result goes on the game's Mods page.",
+      "tags": [
+        "translation"
+      ]
+    },
+    {
+      "id": "time-travelers-en",
+      "system": "3ds",
+      "name": "English Translation",
+      "game": "Time Travelers (JP)",
+      "titleIds": [
+        "000400000008C600"
+      ],
+      "author": "Fan Translators International",
+      "summary": "A full English translation of Level-5's cinematic time-travel adventure, never released outside Japan.",
+      "repo": "Time-Travelers-Translation/Patch-Release",
+      "install": false,
+      "notes": "Comes with its own patching tool (TimePatchApply) that turns your .3ds or .cia copy into a LayeredFS folder. Run it on a computer, then add the folder it makes to the game's Mods page.",
+      "tags": [
+        "translation"
+      ]
+    },
+    {
+      "id": "appli-monsters-en",
+      "system": "3ds",
+      "name": "English Translation",
+      "game": "Digimon Universe: Appli Monsters (JP)",
+      "titleIds": [],
+      "author": "Geo, Romsstar",
+      "summary": "The first English translation of the 3DS Appli Monsters RPG: story, menus and graphics.",
+      "repo": "geoku/appmon_en",
+      "page": "https://geoku.github.io/appmon/",
+      "install": false,
+      "notes": "Needs the full game (not the demo) as a decrypted, untrimmed .3ds. The project's page has an online patcher that makes a .cci for emulators: add that to your library.",
+      "tags": [
+        "translation"
+      ]
+    },
+    {
+      "id": "yokai-blasters-2-en",
+      "system": "3ds",
+      "name": "English Translation",
+      "game": "Yo-kai Watch Blasters 2 (JP)",
+      "titleIds": [
+        "00040000001C9C00",
+        "00040000001C9400"
+      ],
+      "author": "DrgnMasterKota",
+      "summary": "Translates both versions of the Japan-only sequel to Yo-kai Watch Blasters.",
+      "page": "https://gbatemp.net/threads/yo-kai-watch-blasters-2-english-translation.624365/",
+      "install": false,
+      "notes": "A LayeredFS mod for the game's update 1.5. Download it from the thread, then add the title ID folder inside to the game's Mods page.",
+      "tags": [
+        "translation"
+      ]
+    },
+    {
+      "id": "ex-troopers-en",
+      "system": "3ds",
+      "name": "English Translation",
+      "game": "E.X. Troopers (JP)",
+      "titleIds": [],
+      "author": "Fan Translators International",
+      "summary": "A full English translation of Capcom's manga-styled shooter, Japan-only on 3DS.",
+      "page": "https://fantranslators.info/projects/e-x-troopers/",
+      "install": false,
+      "notes": "Installs as an update CIA: add it with the + button like any game update.",
+      "tags": [
+        "translation"
+      ]
+    },
+    {
+      "id": "steins-gate-elite-en",
+      "system": "vita",
+      "name": "English Translation",
+      "game": "Steins;Gate Elite (JP)",
+      "titleIds": [
+        "PCSG01166"
+      ],
+      "author": "DanOl98",
+      "summary": "An English patch for the Japanese Vita release of Steins;Gate Elite.",
+      "page": "https://gamebrew.org/wiki/SteinsGate_Elite_PSVita_English_Translation_Patch_Vita",
+      "install": false,
+      "notes": "Beta. Comes as xdelta patches for the game's .mpk files: patch each one with Settings › Patch a game file, then add the patched files as a rePatch mod.",
+      "tags": [
+        "translation"
+      ]
+    },
+    {
+      "id": "bl2-tweaky-blinders",
+      "system": "vita",
+      "name": "TweakyBlinders Performance Config",
+      "game": "Borderlands 2 (US)",
+      "titleIds": [
+        "PCSE00383"
+      ],
+      "author": "justalex95",
+      "summary": "Replacement configuration files aimed at smoothing frame rate.",
+      "repo": "justalex95/Borderlands-2-Vita-TweakyBlinders-config",
+      "install": false,
+      "notes": "The author distributes a 7z with individual files. Check the instructions and back up the original configuration before installing manually.",
+      "tags": [
+        "performance",
+        "configuration"
+      ]
+    },
+    {
+      "id": "fe-awakening-unit-voice",
+      "system": "3ds",
+      "name": "Unit Select Voice",
+      "game": "Fire Emblem Awakening (US, EU, JP)",
+      "titleIds": [
+        "00040000000A0500",
+        "000400000009F100",
+        "0004000000072000"
+      ],
+      "summary": "Adds voiced reactions when selecting a unit.",
+      "page": "https://gamebanana.com/mods/53962",
+      "install": false,
+      "notes": "Use the archive for your region. The author recommends installing after Premonition.",
+      "tags": [
+        "audio",
+        "code patch"
+      ]
+    },
+    {
+      "id": "tomodachi-save-editor",
+      "system": "3ds",
+      "name": "Tomodachi Life Save Editor",
+      "game": "Tomodachi Life (US)",
+      "titleIds": [
+        "000400000008C300"
+      ],
+      "author": "Brionjv",
+      "summary": "Windows utility for editing an exported island save, Miis, and items.",
+      "repo": "Brionjv/Tomodachi-Life-Save-Editor",
+      "install": false,
+      "notes": "Open a backup of savedataArc.txt in the desktop editor, then import the edited save. This does not install into the Mods folder.",
+      "tags": [
+        "save tool",
+        "customization"
+      ]
+    }
+  ]
+}

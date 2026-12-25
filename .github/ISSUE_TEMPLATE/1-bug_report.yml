@@ -1,0 +1,54 @@
+name: Bug report
+description: Something in Hinoki doesn't work as it should
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The quickest way is from the app: **Settings › About Hinoki › Report a problem** puts the logs and your settings into one file.
+        For how a game runs in general, use the compatibility report instead. For questions, there's the [Discord](https://discord.gg/qSRVgWz4q).
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens?
+      description: And what did you expect instead? Screenshots and videos help.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we make it happen?
+      placeholder: |
+        1. Open …
+        2. Tap …
+    validations:
+      required: true
+  - type: dropdown
+    id: part
+    attributes:
+      label: Where?
+      options:
+        - PS Vita game
+        - Nintendo 3DS game
+        - Nintendo Switch game
+        - Library, settings or anything else
+    validations:
+      required: true
+  - type: input
+    id: game
+    attributes:
+      label: Game and title ID
+      placeholder: Leave empty if it isn't about a game
+  - type: input
+    id: device
+    attributes:
+      label: Hinoki version, device and iOS version
+      placeholder: 3.0.0, iPhone 15 Pro, iOS 26.1
+    validations:
+      required: true
+  - type: textarea
+    id: files
+    attributes:
+      label: Report file or logs
+      description: Drag in the file from Report a problem.

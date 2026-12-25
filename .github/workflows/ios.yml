@@ -1,0 +1,311 @@
+name: iOS
+
+# Every push builds a test IPA (an artifact on the run).
+# A release is cut either by pushing a tag (git tag v0.2.0 && git push --tags) or from the
+# Actions tab: "Run workflow" with a version number. The release gets the IPA attached and the
+# AltStore / SideStore source (dist/altstore/source.json) is updated so users get the update in-app.
+on:
+  push:
+    branches: ['**']
+    tags: ['v*']
+    paths-ignore:
+      - '**.md'
+      - 'dist/altstore/**'
+      - 'dist/readme/**'
+      - 'dist/game-fixes.txt'
+      - 'dist/mods.json'
+      - 'site/**'
+      - '.ci/site/**'
+      - '.github/ISSUE_TEMPLATE/**'
+      - '.github/workflows/site.yml'
+      - 'worker/**'
+      - '.github/workflows/worker.yml'
+  pull_request:
+    paths-ignore:
+      - '**.md'
+      - 'dist/altstore/**'
+      - 'dist/readme/**'
+      - 'dist/game-fixes.txt'
+      - 'dist/mods.json'
+      - 'site/**'
+      - '.ci/site/**'
+      - '.github/ISSUE_TEMPLATE/**'
+      - '.github/workflows/site.yml'
+      - 'worker/**'
+      - '.github/workflows/worker.yml'
+  workflow_dispatch:
+    inputs:
+      release:
+        description: 'Release version to publish (e.g. 0.2.0). Leave empty for a test build.'
+        required: false
+        default: ''
+      notes:
+        description: 'Release notes (optional, otherwise generated from commits)'
+        required: false
+        default: ''
+      version:
+        description: 'Version for a test build that is not published (e.g. 1.4.1). Ignored with release.'
+        required: false
+        default: ''
+      runner:
+        description: 'macOS machine to build on (e.g. macos-15, macos-26). Empty: the MAC_RUNNER variable, else macos-latest.'
+        required: false
+        default: ''
+
+concurrency:
+  # (a build on a chosen machine runs beside the usual one: whichever gets a Mac first)
+  group: ios-${{ github.ref }}-${{ inputs.release }}-${{ inputs.runner }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+  actions: read
+
+env:
+  BUILD_CONFIG: Release
+  HOMEBREW_NO_AUTO_UPDATE: 1
+  HOMEBREW_NO_INSTALL_CLEANUP: 1
+
+jobs:
+  ipa:
+    name: Build IPA
+    runs-on: ${{ inputs.runner || vars.MAC_RUNNER || 'macos-latest' }}
+    timeout-minutes: 150
+
+    steps:
+      # (one submodule after the other took 100 seconds)
+      - run: git config --global submodule.fetchJobs 12
+
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+
+      # Caches must live at paths without "..": actions/cache rejects relative segments
+      - name: Set up paths
+        id: paths
+        run: |
+          echo "VCPKG_ROOT=$RUNNER_TEMP/vcpkg" >> "$GITHUB_ENV"
+          echo "VCPKG_DEFAULT_BINARY_CACHE=$RUNNER_TEMP/vcpkg-binary-cache" >> "$GITHUB_ENV"
+          echo "CMAKE_CHECKS_SEED=$RUNNER_TEMP/cmake-checks/seed.cmake" >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/vcpkg-binary-cache" "$RUNNER_TEMP/cmake-checks"
+          echo "image=$ImageOS-$ImageVersion" >> "$GITHUB_OUTPUT"
+
+          release="${{ inputs.release }}"
+          if [[ -z "$release" && "$GITHUB_REF_TYPE" == tag && "$GITHUB_REF_NAME" == v* ]]; then
+            release="${GITHUB_REF_NAME#v}"
+          fi
+          release="${release#v}"
+          if [[ -n "$release" ]]; then
+            echo "VITA3KIOS_VERSION=$release" >> "$GITHUB_ENV"
+            echo "VITA3KIOS_RELEASE=1" >> "$GITHUB_ENV"
+          elif [[ -n "${{ inputs.version }}" ]]; then
+            # a candidate build carrying its version number, not published
+            version="${{ inputs.version }}"
+            echo "VITA3KIOS_VERSION=${version#v}" >> "$GITHUB_ENV"
+          fi
+          echo "release=$release" >> "$GITHUB_OUTPUT"
+
+      - name: Set up vcpkg
+        run: |
+          git clone https://github.com/microsoft/vcpkg "$VCPKG_ROOT"
+          "$VCPKG_ROOT/bootstrap-vcpkg.sh" -disableMetrics
+
+      # Prebuilt openssl/curl/zlib/boost: saves about 5 minutes
+      - name: Cache vcpkg packages
+        uses: actions/cache@v6
+        with:
+          path: ${{ runner.temp }}/vcpkg-binary-cache
+          key: vcpkg-ios-${{ steps.paths.outputs.image }}-${{ hashFiles('vcpkg.json', '.ci/vcpkg-triplets/*') }}
+          restore-keys: vcpkg-ios-${{ steps.paths.outputs.image }}-
+
+      # Results of CMake's feature checks (each is a slow Xcode try-compile): saves about 9 minutes
+      - name: Restore CMake check results
+        uses: actions/cache/restore@v6
+        with:
+          path: ${{ runner.temp }}/cmake-checks
+          key: cmake-checks-ios16-${{ steps.paths.outputs.image }}-${{ github.sha }}
+          restore-keys: cmake-checks-ios16-${{ steps.paths.outputs.image }}-
+
+      - name: Seed a cold Eden cache from the verified test build
+        if: github.event_name == 'push' && github.repository == 'oledz-i/Hinoki' && github.ref_type == 'branch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B .ci/seed-eden.py
+
+      - name: Set up ccache
+        id: ccache
+        run: |
+          brew install ccache
+          ccache --set-config=max_size=3G
+          ccache --set-config=compiler_check=content
+          ccache --set-config=depend_mode=true
+          ccache --set-config=base_dir="$GITHUB_WORKSPACE"
+          ccache --set-config=sloppiness=modules,pch_defines,time_macros,include_file_mtime,include_file_ctime,ivfsoverlay,system_headers
+          echo "dir=$(ccache -k cache_dir)" >> "$GITHUB_OUTPUT"
+
+      # Compiled objects: only files that changed since the last build get recompiled
+      - name: Restore ccache
+        uses: actions/cache/restore@v6
+        with:
+          path: ${{ steps.ccache.outputs.dir }}
+          key: ccache-ios-${{ steps.paths.outputs.image }}-${{ github.sha }}
+          restore-keys: |
+            ccache-ios-${{ steps.paths.outputs.image }}-
+            ccache-ios-
+
+      # The 3DS core (Azahar, vita3k/ios/n3ds/azahar) as a dynamic library, in this same job: a job of
+      # its own waited for a second Mac (up to 5 minutes in the queue on every push). Rebuilt only when
+      # its sources change; otherwise the last one comes from the cache. Its compiler cache is a folder
+      # of its own so it never takes the place of the app's.
+      - name: 3DS core cache key
+        id: core_key
+        run: |
+          echo "hash=${{ hashFiles('vita3k/ios/n3ds/azahar/**', '.ci/build-azahar-ios.sh') }}" >> "$GITHUB_OUTPUT"
+          echo "ccache_dir=$RUNNER_TEMP/ccache-azahar" >> "$GITHUB_OUTPUT"
+
+      - name: Restore the built 3DS core
+        id: core_built
+        uses: actions/cache/restore@v6
+        with:
+          path: artifacts-3ds
+          key: core3ds-v1-${{ steps.core_key.outputs.hash }}
+
+      # (also when it isn't needed: GitHub drops what nobody asked for once the repository's 10 GB are full, and
+      # without it the 3DS core takes 16 minutes instead of 2 the next time something in it changes)
+      - name: Restore the 3DS core's ccache
+        uses: actions/cache/restore@v6
+        with:
+          path: ${{ steps.core_key.outputs.ccache_dir }}
+          key: ccache-azahar-v2-${{ github.sha }}
+          restore-keys: ccache-azahar-v2-
+
+      # (the IPA is still built if this fails: the app then says the 3DS core is missing)
+      - name: Build the 3DS core
+        id: core_build
+        if: steps.core_built.outputs.cache-hit != 'true'
+        continue-on-error: true
+        env:
+          CCACHE_DIR: ${{ steps.core_key.outputs.ccache_dir }}
+        run: |
+          brew install ninja || true
+          ccache --set-config=max_size=2G
+          ccache --set-config=compiler_check=content
+          ccache --set-config=sloppiness=pch_defines,time_macros,include_file_mtime,include_file_ctime
+          ccache -z
+          AZAHAR_WORK_DIR="$RUNNER_TEMP/azahar" bash ./.ci/build-azahar-ios.sh artifacts-3ds
+          ccache -s
+
+      - name: Save the 3DS core's ccache
+        if: always() && steps.core_built.outputs.cache-hit != 'true' && github.event_name != 'pull_request' && github.ref_name != 'switch-core-test'
+        uses: actions/cache/save@v6
+        with:
+          path: ${{ steps.core_key.outputs.ccache_dir }}
+          key: ccache-azahar-v2-${{ github.sha }}
+
+      - name: Save the built 3DS core
+        if: steps.core_built.outputs.cache-hit != 'true' && steps.core_build.outcome == 'success' && github.event_name != 'pull_request' && github.ref_name != 'switch-core-test'
+        uses: actions/cache/save@v6
+        with:
+          path: artifacts-3ds
+          key: core3ds-v1-${{ steps.core_key.outputs.hash }}
+
+      - name: Build IPA
+        run: |
+          ccache -z
+          export AZAHAR_DYLIB="$GITHUB_WORKSPACE/artifacts-3ds/libazahar_hinoki.dylib"
+          bash ./.ci/build-ios.sh artifacts
+          ccache -s
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ env.IPA_NAME }}
+          path: ${{ env.IPA_PATH }}
+          if-no-files-found: error
+
+      # Eden's function names for Switch crash backtraces (only when Eden was compiled in this run)
+      - name: Upload Eden symbols
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: eden-symbols-${{ github.sha }}
+          path: ${{ runner.temp }}/eden-symbols
+          if-no-files-found: ignore
+          retention-days: 30
+
+      # The IPA is still uploaded (Vita testing goes on), but a 3DS core that failed to build must not
+      # pass as green: that IPA has no 3DS
+      - name: Fail if the 3DS core didn't build
+        if: steps.core_build.outcome == 'failure'
+        run: |
+          echo "::error::The 3DS core failed to build: this IPA has no 3DS support"
+          exit 1
+
+      # Pull requests and scratch branches read the caches of main and leave none behind: theirs pushed the
+      # ones that matter out of the 10 GB a repository has
+      - name: Save ccache
+        if: always() && github.event_name != 'pull_request' && github.ref_name != 'switch-core-test'
+        uses: actions/cache/save@v6
+        with:
+          path: ${{ steps.ccache.outputs.dir }}
+          key: ccache-ios-${{ steps.paths.outputs.image }}-${{ github.sha }}
+
+      - name: Save CMake check results
+        if: always() && github.event_name != 'pull_request' && github.ref_name != 'switch-core-test'
+        uses: actions/cache/save@v6
+        with:
+          path: ${{ runner.temp }}/cmake-checks
+          key: cmake-checks-ios16-${{ steps.paths.outputs.image }}-${{ github.sha }}
+
+      - name: Publish release
+        if: steps.paths.outputs.release != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NOTES: ${{ inputs.notes }}
+        run: |
+          tag="v${IPA_VERSION}"
+          git fetch --unshallow --tags origin 2> /dev/null || git fetch --tags origin
+          notes_file="$RUNNER_TEMP/notes.md"
+          if [[ -n "$NOTES" ]]; then
+            printf '%s\n' "$NOTES" > "$notes_file"
+          else
+            previous="$(git describe --tags --abbrev=0 --match 'v*' "${GITHUB_SHA}^" 2> /dev/null || true)"
+            {
+              echo "## Changes"
+              if [[ -n "$previous" ]]; then
+                git log --no-merges --format='- %s' "${previous}..${GITHUB_SHA}" -- . ':!dist/altstore'
+              else
+                git log --no-merges --format='- %s' -n 30 "$GITHUB_SHA" -- . ':!dist/altstore'
+              fi
+            } > "$notes_file"
+          fi
+          {
+            echo
+            echo "## Install"
+            echo "- **AltStore / SideStore:** add the source \`https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/main/dist/altstore/source.json\` to get updates in-app."
+            echo "- **LiveContainer / TrollStore / other signers:** download \`$(basename "$IPA_PATH")\` below."
+            echo
+            echo "Build ${IPA_BUILD}, commit ${GITHUB_SHA::7}."
+          } >> "$notes_file"
+
+          if gh release view "$tag" > /dev/null 2>&1; then
+            gh release upload "$tag" "$IPA_PATH" --clobber
+            gh release edit "$tag" --notes-file "$notes_file"
+          else
+            gh release create "$tag" "$IPA_PATH" --target "$GITHUB_SHA" \
+              --title "Hinoki ${IPA_VERSION}" --notes-file "$notes_file"
+          fi
+
+          # Update the AltStore / SideStore source on main
+          url="https://github.com/${GITHUB_REPOSITORY}/releases/download/${tag}/$(basename "$IPA_PATH")"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          git checkout -B source-update origin/main
+          python3 .ci/altstore-source.py dist/altstore/source.json "$GITHUB_REPOSITORY" \
+            "$IPA_VERSION" "$IPA_BUILD" "$IPA_PATH" "$url" "$notes_file"
+          git add dist/altstore/source.json
+          if ! git diff --cached --quiet; then
+            git commit -m "AltStore source: Hinoki ${IPA_VERSION}"
+            git push origin HEAD:main
+          fi

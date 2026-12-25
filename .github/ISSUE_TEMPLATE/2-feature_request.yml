@@ -1,0 +1,21 @@
+name: Idea
+description: Something you'd like Hinoki to do
+title: "[Idea] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like?
+      description: What are you trying to do, and what gets in the way today?
+    validations:
+      required: true
+  - type: dropdown
+    id: part
+    attributes:
+      label: For which system?
+      options:
+        - All of them
+        - PS Vita
+        - Nintendo 3DS
+        - Nintendo Switch
