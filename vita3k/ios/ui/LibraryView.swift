@@ -475,7 +475,9 @@ struct LibraryView: View {
         // Presented by UIKit over whatever is on screen, like a game page's imports. SwiftUI's .fileImporter
         // sat in a chain with the many sheets, covers and alerts of this screen (3.0 added several) and could
         // open its picker without ever handing the chosen files back: "Open" did nothing
+        v3k_log_ui("Import: opening the system picker")
         let picked: ([URL]) -> Void = { urls in
+            v3k_log_ui("Import: the picker gave back \(urls.count) item(s): \(urls.map(\.lastPathComponent).joined(separator: ", "))")
             guard !urls.isEmpty else { return }
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { model.enqueue(urls) }
         }

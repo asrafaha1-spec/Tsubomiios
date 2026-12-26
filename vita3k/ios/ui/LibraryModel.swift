@@ -655,6 +655,7 @@ final class LibraryModel: ObservableObject {
     // MARK: Importing
 
     func enqueue(_ urls: [URL]) {
+        v3k_log_ui("Import: enqueue \(urls.count) item(s); installing=\(installing), waiting=\(queue.count), license prompt=\(packageNeedingLicense != nil)")
         let addons = urls.filter { SwitchCatalog.isGame($0) && Self.scoped($0, SwitchID.addon) != nil }
         if !addons.isEmpty { addSwitchAddons(addons, after: urls.filter { !addons.contains($0) }) }
         let switchFiles = urls.filter { SwitchCatalog.isGame($0) && !addons.contains($0) }
@@ -744,8 +745,12 @@ final class LibraryModel: ObservableObject {
     }
 
     private func processNext() {
-        guard !installing, packageNeedingLicense == nil, !queue.isEmpty else { return }
+        guard !installing, packageNeedingLicense == nil, !queue.isEmpty else {
+            v3k_log_ui("Import: nothing started (installing=\(installing), license prompt=\(packageNeedingLicense != nil), waiting=\(queue.count))")
+            return
+        }
         let item = queue.removeFirst()
+        v3k_log_ui("Import: starting \(item.name) (kind \(item.kind), package kind \(item.packageKind.isEmpty ? "-" : item.packageKind))")
         // An update never needs a key of its own (it uses the game's), and themes have none
         if item.isPackage && item.zrif.isEmpty && item.packageKind != "update" && item.packageKind != "theme" {
             packageNeedingLicense = item
@@ -794,6 +799,7 @@ final class LibraryModel: ObservableObject {
             if accessing { url.stopAccessingSecurityScopedResource() }
             Unmanaged<ProgressBox>.fromOpaque(context).release()
             let text = takeString(message) ?? (ok ? "Installed." : "Installation failed.")
+            v3k_log_ui("Import: \(item.name) finished (ok=\(ok)): \(text)")
 
             await MainActor.run {
                 self.installing = false
