@@ -481,7 +481,7 @@ struct LibraryView: View {
             guard !urls.isEmpty else { return }
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { model.enqueue(urls) }
         }
-        if !SystemDocumentPicker.present(types: types, multiple: true, onPick: picked) {
+        if !SystemDocumentPicker.present(types: types, multiple: true, asCopy: true, onPick: picked) {
             showingBuiltInPicker = true
         }
     }

@@ -316,6 +316,7 @@ final class SystemDocumentPicker: NSObject, UIDocumentPickerDelegate {
     }
 
     func documentPickerWasCancelled(_ controller: UIDocumentPickerViewController) {
+        v3k_log_ui("Import: the picker was closed without a selection")
         Self.current = nil
     }
 
