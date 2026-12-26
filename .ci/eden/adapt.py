@@ -4717,3 +4717,12 @@ edit(Path('src/core/file_sys/partition_filesystem.cpp'), """        memcpy(&entr
             return;
         }
 """)
+
+# Keys and firmware come back from the picker as copies inside the app. Picked in place, the system picker
+# never hands them back on installs signed with TrollStore or a developer certificate (Open does nothing).
+edit(content, "    let allowsMultiple: Bool\n    let onPick", "    let allowsMultiple: Bool\n    var asCopy = false\n    let onPick")
+edit(content, "                                                    asCopy: false)", "                                                    asCopy: asCopy)")
+edit(content, "DocumentPicker(contentTypes: kind.contentTypes, allowsMultiple: kind.allowsMultiple) { urls in",
+     "DocumentPicker(contentTypes: kind.contentTypes, allowsMultiple: kind.allowsMultiple,\n                               asCopy: kind == .keys || kind == .firmware) { urls in")
+edit(app / "FirmwareSetupView.swift", "DocumentPicker(contentTypes: kind.contentTypes, allowsMultiple: false) { urls in",
+     "DocumentPicker(contentTypes: kind.contentTypes, allowsMultiple: false, asCopy: true) { urls in")
